@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>손가윤 Sohn Gayun, book</title>
+<link rel="icon" type="image/png" href="icon.png?v=6">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{--desk:#dcdddc;--ink:#2b2d2b;--soft:#5d615d;--line:#a9aca8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--desk) radial-gradient(120% 90% at 35% 20%,#eeefee,#dcdddc 55%,#c9cbc9) fixed;color:var(--ink);font:400 15px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px;padding:0 10px;touch-action:manipulation}
+button:focus-visible,#stage:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:4px}
+button:disabled{opacity:.28;cursor:default}
+svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.in,.in body{background:none}.in header,.in #nav{display:none}.in body{grid-template-rows:minmax(0,1fr) auto}
+.in footer{justify-content:center;flex-direction:row;padding:0 12px}.in .turn{justify-content:center;gap:6px}.in #num{min-width:104px}
+#zoomIn{display:none}.in #zoomIn{display:block;position:absolute;right:10px;bottom:2px}.in dialog{background:#f1f2f0}
+.in.sketch,.in.sketch *{cursor:none!important}
+</style>
+<script>if(location.hash==='#in')document.documentElement.classList.add('in')</script>
+</head>
+<body>
+<style>
+header{position:relative;display:flex;align-items:center;gap:0 clamp(8px,2vw,28px);padding:10px clamp(8px,2.2vw,28px) 0;z-index:2}
+h1{font-size:18px;margin:0;flex:none}h1 button{font-weight:600;white-space:nowrap}h1 span{font-weight:300;margin-left:.5em}
+header div{display:flex;flex:none}
+nav{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;color:var(--soft);font-size:14px;padding:0 12px;white-space:nowrap;position:relative}
+nav button[aria-current]{color:var(--ink);font-weight:600}
+nav button[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:1px;background:currentColor}
+@media(max-width:900px){header{flex-wrap:wrap}header div{margin-left:auto}nav{order:3;width:100%;margin:0}}
+#stage{position:relative;z-index:1;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:pointer}
+#cv{position:absolute;left:0;top:0;pointer-events:none}
+#wait{position:absolute;inset:0;display:grid;place-content:center;color:var(--soft);pointer-events:none;font-variant-numeric:tabular-nums}
+</style>
+<header>
+  <h1><button id="home" aria-label="손가윤 Sohn Gayun, 표지로">손가윤<span>Sohn Gayun</span></button></h1>
+  <nav id="nav" aria-label="메뉴"></nav>
+  <div>
+    <button id="zoomBtn" aria-label="이 펼침면 확대해서 보기" title="확대 (Z)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></svg></button>
+    <button id="fullBtn" aria-label="전체 화면" title="전체 화면 (F)" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button id="closeBook" aria-label="책 닫고 홈페이지로" title="닫기 (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</header>
+<main id="stage" tabindex="0" role="group" aria-label="포트폴리오 책자. 좌우 방향키로 넘깁니다.">
+  <canvas id="cv" role="img" aria-label="표지"></canvas>
+  <div id="wait">책을 펼치는 중 0%</div>
+</main>
+<style>
+footer{position:relative;display:flex;justify-content:center;padding:0 clamp(8px,2.2vw,28px) max(10px,env(safe-area-inset-bottom));z-index:2}
+.turn{display:flex;align-items:center;flex:none}
+#num{min-width:76px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+</style>
+<footer>
+  <div class="turn">
+    <button id="prev" aria-label="이전 장"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+    <span id="num" aria-live="polite"></span>
+    <button id="next" aria-label="다음 장"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+  </div>
+  <button id="zoomIn" aria-label="이 펼침면 확대해서 보기"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></svg></button>
+</footer>
+<style>
+dialog{border:0;padding:0;margin:0;width:100vw;height:100%;max-width:none;max-height:none;background:#cfd1cf;color:var(--ink)}
+#pan{position:absolute;inset:0;overflow:auto;cursor:grab;display:flex}
+#pan.drag{cursor:grabbing}
+#sheet{display:flex;margin:auto;flex:none;box-shadow:0 10px 40px #0004;background:#fff}
+#sheet img{display:block;flex:1 1 0;width:0;aspect-ratio:1;-webkit-user-drag:none;user-select:none}
+#ztools{position:absolute;right:14px;top:12px;display:flex;background:#f6f7f6;border-radius:4px;box-shadow:0 2px 10px #0003}
+</style>
+<dialog id="zoom" aria-label="확대 보기">
+  <div id="pan"><div id="sheet"></div></div>
+  <div id="ztools">
+    <button id="zout" aria-label="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="zin" aria-label="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="zclose" aria-label="확대 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i), PAGES=20, LEAVES=10;
+const CH=[
+ {p:1,t:'표지'},{p:2,t:'소개와 목차'},{p:4,t:'보라매공원, 시간을 잇는 경관'},
+ {p:10,t:'판소리:원(園)'},{p:14,t:'RE: 둔지'},{p:16,t:'새문흔(痕)'},{p:20,t:'뒤표지'}];
+const src=(n,big)=>`page-${String(n).padStart(2,'0')}${big?'-large':''}.webp`;
+const stage=$('stage'),cv=$('cv'),g=cv.getContext('2d');
+const IN=document.documentElement.classList.contains('in');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ease=t=>.5-.5*Math.cos(Math.PI*t), unease=e=>Math.acos(1-2*clamp(e,0,1))/Math.PI;
+
+/* ---- state: cur is the page in focus (1..20); k leaves lie on the left ---- */
+let cur=1, single=false, W=0,H=0,S=100,dpr=1, off=-.5, ox=0, raf=0, last=0, drag=null;
+const leaf=Array.from({length:LEAVES},()=>({p:0,to:0,wait:0,h:0}));
+const AIR=110;                   // room above and below for a page in the air
+const at=i=>clamp(leaf[i].p+leaf[i].h,0,1);   // h: how far the pointer lifts a resting page
+let hov=0;                         // side under the pointer: -1 left, 1 right
+const kOf=p=>Math.floor(p/2);
+const tex=[],imgs=[];
+
+/* ---- pages, resampled once to the size they are shown at ---- */
+function makeTex(n){
+  const im=imgs[n]; if(!im)return;
+  const s=Math.min(1300,Math.round(S*dpr)), c=document.createElement('canvas');
+  c.width=c.height=s; const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(im,0,0,s,s); tex[n]=c;
+}
+function size(){
+  W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;
+  single=W<640&&H>W*.75;const fill=IN?.8:.86;
+  S=single?Math.min(W-36,H*fill):Math.min((W-Math.max(32,W*.07))/2,H*fill);
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr);cv.height=Math.round((H+2*AIR)*dpr);cv.style.width=W+'px';cv.style.height=H+2*AIR+'px';cv.style.top=-AIR+'px';
+  for(let n=1;n<=PAGES;n++)makeTex(n);
+  off=offTarget();paint();label();
+}
+function offTarget(){
+  if(single)return cur%2?-.5:.5;
+  return -.5*(1-ease(leaf[0].p))+.5*ease(leaf[LEAVES-1].p);
+}
+
+/* ---- drawing: units are page widths, spine at x=0, camera above it ---- */
+const CAM=4.6;
+function flat(n,side){           // a page lying on the book
+  const y=-S/2,x=side<0?-S:0;
+  if(tex[n])g.drawImage(tex[n],x,y,S,S);else{g.fillStyle='#fff';g.fillRect(x,y,S,S)}
+  gutter(side);
+}
+function gutter(side){
+  const G=g.createLinearGradient(0,0,side*S,0);
+  if(side<0){G.addColorStop(0,'rgba(20,24,20,.34)');G.addColorStop(.018,'rgba(20,24,20,.2)');G.addColorStop(.07,'rgba(20,24,20,.09)');G.addColorStop(.2,'rgba(20,24,20,.025)');G.addColorStop(.4,'rgba(20,24,20,0)')}
+  else{G.addColorStop(0,'rgba(20,24,20,.42)');G.addColorStop(.012,'rgba(20,24,20,.2)');G.addColorStop(.045,'rgba(20,24,20,.1)');G.addColorStop(.13,'rgba(20,24,20,.03)');G.addColorStop(.3,'rgba(20,24,20,0)')}
+  g.fillStyle=G;g.fillRect(side<0?-S:0,-S/2,S,S);
+}
+function block(side,n){          // stacked page edges under the open page
+  if(n<1)return;
+  const t=n*S*.0014+1;
+  g.save();g.shadowColor='rgba(25,30,25,.34)';g.shadowBlur=S*.075*dpr;g.shadowOffsetY=S*.035*dpr;g.shadowOffsetX=S*.012*dpr;
+  g.fillStyle='#d5d6d3';g.fillRect(side<0?-S-t:0,-S/2,S+t,S+t*.8);
+  g.shadowBlur=S*.012*dpr;g.shadowOffsetY=S*.006*dpr;g.shadowOffsetX=0;g.fillRect(side<0?-S-t:0,-S/2,S+t,S+t*.8);g.restore();
+  for(let i=n;i>0;i--){const d=i*S*.0014;g.fillStyle=i%2?'#f7f7f5':'#bfc1bd';g.fillRect(side<0?-S-d:0,-S/2,S+d,S+d*.8)}
+}
+function curve(i){               // bend the leaf: outer edge leads, spine follows
+  const p=at(i),stiff=i===0||i===LEAVES-1,b=(stiff?.1:.3)*Math.sin(Math.PI*p),N=Math.min(260,Math.ceil(S*dpr/3));
+  const a=[],X=[0],Z=[0];
+  for(let j=0;j<N;j++){
+    const s=(j+.5)/N, th=Math.PI*ease(clamp(p+b*(s*s-.38),0,1));
+    a.push(th);X.push(X[j]+Math.cos(th)/N);Z.push(Z[j]+Math.sin(th)/N);
+  }
+  return{N,a,X,Z};
+}
+function castShadow(c,onL,onR){          // on whatever lies beneath the turning leaf
+  const tip=c.X[c.N],lift=Math.max(...c.Z);if(lift<.01)return;
+  const lo=Math.min(...c.X),hi=Math.max(...c.X),bl=onL?-S:0,br=onR?S:0;
+  g.save();g.beginPath();g.rect(bl,-S/2,br-bl,S);g.clip();
+  const one=(from,to,al)=>{const G=g.createLinearGradient(from*S,0,to*S,0);G.addColorStop(0,`rgba(18,22,18,${al})`);G.addColorStop(.45,`rgba(18,22,18,${al*.45})`);G.addColorStop(1,'rgba(18,22,18,0)');g.fillStyle=G;g.fillRect(Math.min(from,to)*S,-S/2,Math.abs(to-from)*S,S)};
+  const al=.34*Math.min(1,lift*1.6);
+  const h=Math.max(hi,0);one(h*.9,h*.9+.12+lift*.55,al);g.fillStyle=`rgba(18,22,18,${al})`;g.fillRect(0,-S/2,h*.9*S,S);
+  const l=Math.min(lo,0);one(l*.9,l*.9-.1-lift*.42,al*.9);g.fillStyle=`rgba(18,22,18,${al*.9})`;g.fillRect(l*.9*S,-S/2,-l*.9*S,S);
+  g.restore();
+}
+function sheet(i){
+  const c=curve(i),snap=x=>Math.round(x*dpr)/dpr,F=tex[2*i+1],B=tex[2*i+2],px=1/dpr;
+  const P=c.X.map((x,j)=>{const k=CAM/(CAM-c.Z[j]);return[x*k*S,k*S/2]});
+  let from=0;                    // whole device pixels only, so slices never overlap or gap
+  for(let j=0;j<c.N;j++){
+    const x0=snap(P[from][0]),x1=snap(P[j+1][0]);
+    if(from<j&&(P[j+1][0]<P[j][0])!==(P[from+1][0]<P[from][0])){from=j;continue}
+    if(Math.abs(x1-x0)<px*.5)continue;
+    const back=x1<x0,h=(P[from][1]+P[j+1][1])/2,l=Math.min(x0,x1),w=Math.abs(x1-x0),n=j+1-from;
+    const T=back?B:F,s0=back?1-(j+1)/c.N:from/c.N;from=j+1;
+    if(T){const tw=T.width,sw=tw*n/c.N;g.drawImage(T,clamp(s0*tw,0,tw-1),0,Math.min(sw,tw-s0*tw)||1,tw,l,-h,w,h*2)}
+    else{g.fillStyle='#fff';g.fillRect(l,-h,w,h*2)}
+    /* light from the upper left */
+    const co=Math.cos(c.a[j]),si=Math.sin(c.a[j]);
+    let d=back?.30*si*(1+co)*.9+.05*si:.34*si*(.5+.5*si);
+    const s=(j+.5)/c.N;d+=(back?.2:.24)*Math.exp(-s*26)+.07*Math.exp(-s*8);
+    g.fillStyle=`rgba(18,22,18,${Math.min(.62,d).toFixed(3)})`;g.fillRect(l,-h,w,h*2);
+    if(back){const hi=.32*Math.exp(-(((c.a[j]-2.25)/.3)**2));if(hi>.01){g.fillStyle=`rgba(255,255,255,${hi.toFixed(3)})`;g.fillRect(l,-h,w,h*2)}}
+  }
+  const[xe,he]=P[c.N];g.fillStyle='rgba(120,124,118,.55)';g.fillRect(xe-.5,-he,1,he*2);
+}
+function paint(){
+  if(!W)return;
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H+2*AIR);
+  ox=Math.round((W/2+off*S)*dpr)/dpr;g.translate(ox,Math.round((AIR+H/2-S*.012)*dpr)/dpr);
+  let done=0,rest=0;const mov=[];
+  leaf.forEach((l,i)=>{const p=at(i);if(p>=1)done++;else if(p<=0)rest++;else mov.push(i)});
+  block(-1,done);block(1,rest);
+  if(done)flat(2*done,-1);
+  if(rest)flat(2*(LEAVES-rest)+1,1);
+  if(mov.length){castShadow(curve(mov[0]),done,rest);if(mov.length>1)castShadow(curve(mov[mov.length-1]),0,rest)}
+  mov.filter(i=>at(i)<.5).reverse().forEach(sheet);
+  mov.filter(i=>at(i)>=.5).forEach(sheet);
+}
+
+/* ---- motion ---- */
+function tick(t){
+  const dt=Math.min(40,t-(last||t));last=t;let live=false;
+  leaf.forEach((l,i)=>{
+    if(drag&&drag.i===i&&drag.on){live=true;return}
+    if(l.p===l.to){
+      const k=kOf(cur),aim=!drag&&(hov>0?i===k:hov<0&&i===k-1)?hov*(i%(LEAVES-1)?.18:.21):0;
+      if(l.h===aim)return;l.h+=(aim-l.h)*(1-Math.exp(-dt/130));if(Math.abs(aim-l.h)<.0015)l.h=aim;live=true;return}
+    if(l.h){l.p=at(i);l.h=0}
+    live=true;
+    if(l.wait>0){l.wait-=dt;return}
+    const d=dt/(calm.matches?1:1050);l.p=l.p<l.to?Math.min(l.to,l.p+d):Math.max(l.to,l.p-d);
+  });
+  const o=offTarget();
+  if(single&&!calm.matches){off+=(o-off)*(1-Math.exp(-dt/150));if(Math.abs(o-off)>.001)live=true;else off=o}else off=o;
+  paint();
+  if(live)raf=requestAnimationFrame(tick);else{raf=0;last=0}
+}
+const run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+function go(p){
+  cur=clamp(p,1,PAGES);const k=kOf(cur);
+  const ch=leaf.map((l,i)=>i).filter(i=>leaf[i].to!==(i<k?1:0));
+  if(ch.length&&k<=ch[0])ch.reverse();
+  ch.forEach((i,n)=>{leaf[i].to=i<k?1:0;leaf[i].wait=calm.matches?0:n*110});
+  label();run();
+}
+const spread=()=>{const k=kOf(cur);return[2*k,2*k+1].filter(n=>n>=1&&n<=PAGES)};
+const step=d=>{
+  if(single)return go(cur+d);
+  const k=clamp(kOf(cur)+d,0,LEAVES);go(k===0?1:2*k);
+};
+function label(){
+  const s=single?[cur]:spread(), c=[...CH].reverse().find(c=>c.p<=s[s.length-1]);
+  $('num').textContent=IN&&s[0]===1?'넘겨보기':s.join(' – ')+' / '+PAGES;
+  cv.setAttribute('aria-label',`${c.t}, ${s.join('–')}쪽`);
+  $('prev').disabled=s[0]===1;$('next').disabled=s[s.length-1]===PAGES;
+  document.querySelectorAll('nav button').forEach((b,i)=>{
+    if(CH[i]===c){if(!b.hasAttribute('aria-current')){b.setAttribute('aria-current','true');const n=$('nav');n.scrollTo({left:b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:calm.matches?'auto':'smooth'})}}
+    else b.removeAttribute('aria-current')});
+}
+$('nav').innerHTML=CH.map(c=>`<button data-p="${c.p}">${c.t}</button>`).join('');
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.p)};
+$('home').onclick=()=>go(1);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+
+/* ---- grab a page and turn it, or tap a side ---- */
+const bookX=e=>(e.clientX-stage.getBoundingClientRect().left-W/2-(drag?drag.off:off)*S)/S;
+stage.addEventListener('pointerdown',e=>{
+  if(e.button)return;
+  const x=bookX(e),k=kOf(cur),side=single?0:(x>0?1:-1);
+  drag={x0:e.clientX,off,x,side,k,on:false,i:-1};
+  try{stage.setPointerCapture(e.pointerId)}catch{}
+});
+stage.addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=e.clientX-drag.x0;
+  if(!drag.on){
+    if(Math.abs(dx)<7)return;
+    if(single){drag.swipe=dx;return}
+    const i=dx<0?drag.k:drag.k-1;if(i<0||i>=LEAVES||leaf[i].p!==leaf[i].to)return;
+    drag.i=i;leaf[i].h=0;drag.on=true;drag.fwd=dx<0;stage.style.cursor='grabbing';run();
+  }
+  const r=drag.fwd?1:-1,grab=Math.max(.35,Math.abs(drag.x));
+  leaf[drag.i].p=clamp(unease(Math.acos(clamp(r+dx/(S*grab),-1,1))/Math.PI),.002,.998);
+});
+/* a page lifts a little under the pointer */
+const hover=e=>{let i=0;if(e&&e.pointerType==='mouse'&&!calm.matches){const x=bookX(e),r=stage.getBoundingClientRect(),y=(e.clientY-r.top-H/2)/S;
+  if(Math.abs(y)<.52&&Math.abs(x)<1.03)i=x>0?1:-1}
+  if(i!==hov){hov=i;run()}};
+stage.addEventListener('pointermove',hover);stage.addEventListener('pointerleave',()=>hover());
+function drop(e){
+  if(!drag)return;const d=drag;drag=null;stage.style.cursor='';
+  if(d.on){const p=leaf[d.i].p,turn=d.fwd?p>.3:p<.7,k=turn?(d.fwd?d.k+1:d.k-1):d.k;
+    cur=k===0?1:2*k;leaf[d.i].to=d.i<k?1:0;leaf[d.i].wait=0;label();run();return}
+  if(e.type==='pointercancel')return;
+  if(single){if(d.swipe&&Math.abs(d.swipe)>28)step(d.swipe<0?1:-1);else if(!d.swipe)step(e.clientX>W/2?1:-1);return}
+  if(Math.abs(e.clientX-d.x0)<7&&Math.abs(d.x)<1.15)step(d.k===0?1:d.k===LEAVES?-1:d.side);
+}
+stage.addEventListener('pointerup',drop);stage.addEventListener('pointercancel',drop);
+
+/* ---- zoom ---- */
+const dlg=$('zoom'),pan=$('pan'),sh=$('sheet');let z=1,fit=100,pd=null;
+function setZ(n,cx,cy){
+  const w0=sh.offsetWidth||1,r=pan.getBoundingClientRect(),s=sh.getBoundingClientRect();
+  cx??=r.left+r.width/2;cy??=r.top+r.height/2;
+  const fx=(cx-s.left)/w0,fy=(cy-s.top)/(sh.offsetHeight||1);
+  z=clamp(n,1,8);sh.style.width=fit*z+'px';
+  const q=sh.getBoundingClientRect();pan.scrollLeft+=q.left+fx*q.width-cx;pan.scrollTop+=q.top+fy*q.height-cy;
+  $('zout').disabled=z<=1;$('zin').disabled=z>=8;
+}
+function openZoom(){
+  const s=spread();sh.innerHTML=s.map(n=>`<img src="${src(n,1)}" style="background:url(${src(n)}) center/cover" alt="${n}쪽" draggable="false">`).join('');
+  dlg.showModal();fit=Math.min(pan.clientWidth*.96,pan.clientHeight*.96*s.length);sh.style.width=fit+'px';
+  setZ(single?s.length*1.6:1.8);
+  if(single&&s.length>1)pan.scrollLeft=cur%2?sh.offsetWidth/2:0;
+}
+$('zoomBtn').onclick=$('zoomIn').onclick=openZoom;$('zclose').onclick=()=>dlg.close();
+$('zin').onclick=()=>setZ(z*1.5);$('zout').onclick=()=>setZ(z/1.5);
+pan.addEventListener('wheel',e=>{e.preventDefault();setZ(z*Math.exp(-clamp(e.deltaY,-120,120)/400),e.clientX,e.clientY)},{passive:false});
+pan.addEventListener('dblclick',e=>setZ(z>2.6?1:z*2,e.clientX,e.clientY));
+pan.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;pd={x:e.clientX,y:e.clientY,l:pan.scrollLeft,t:pan.scrollTop};pan.classList.add('drag');pan.setPointerCapture(e.pointerId)});
+pan.addEventListener('pointermove',e=>{if(pd){pan.scrollLeft=pd.l-e.clientX+pd.x;pan.scrollTop=pd.t-e.clientY+pd.y}});
+for(const t of['pointerup','pointercancel'])pan.addEventListener(t,()=>{pd=null;pan.classList.remove('drag')});
+
+/* ---- keys, full screen ---- */
+const full=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{$('fullBtn').hidden=true})};
+if(document.fullscreenEnabled){$('fullBtn').hidden=false;$('fullBtn').onclick=full}
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(dlg.open){if(e.key==='+'||e.key==='=')setZ(z*1.5);if(e.key==='-')setZ(z/1.5);return}
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown')step(1);else if(k==='ArrowLeft'||k==='PageUp')step(-1);
+  else if(k==='Home')go(1);else if(k==='End')go(PAGES);
+  else if(k===' '&&e.target.tagName!=='BUTTON')step(1);
+  else if(e.code==='KeyZ')openZoom();else if(e.code==='KeyF'&&document.fullscreenEnabled)full();else return;
+  e.preventDefault();
+});
+
+const leave=()=>{if(self!==top||parent!==self)parent.postMessage('close-book','*');else location.href='index.html'};
+$('closeBook').onclick=leave;
+addEventListener('keydown',e=>{if(!IN&&e.key==='Escape'&&!dlg.open&&!document.fullscreenElement)leave()});
+
+/* ---- inside the homepage: hand the pointer to its cursor ---- */
+if(IN&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const tell=(e,down)=>{if(e.pointerType!=='mouse')return;document.documentElement.classList.add('sketch');
+    const t=e.target,x=(e.clientX-W/2-off*S)/S,on=stage.contains(t)&&Math.abs(x)<1.05&&Math.abs(e.clientY-H/2)<S*.53;
+    parent.postMessage({cur:[e.clientX,e.clientY,on||!!t.closest?.('button:not(:disabled)'),!!down]},'*')};
+  addEventListener('pointermove',e=>tell(e,e.buttons&1),true);addEventListener('pointerdown',e=>tell(e,1),true);addEventListener('pointerup',e=>tell(e,0),true);
+  document.documentElement.addEventListener('mouseleave',()=>parent.postMessage({cur:null},'*'));
+}
+
+/* ---- load: show the cover as soon as it is here, then the rest in order ---- */
+const ro=new ResizeObserver(size);ro.observe(stage);label();
+let got=0;
+const load=n=>new Promise(r=>{const im=new Image();im.onload=()=>{imgs[n]=im;if(W){makeTex(n);if(!raf)paint()}r()};im.onerror=r;im.src=src(n)})
+  .then(()=>{got++;$('wait').textContent=`책을 펼치는 중 ${Math.round(got/PAGES*100)}%`;if(n===1||got===PAGES)$('wait').hidden=true});
+(async()=>{await load(1);await Promise.all([2,3,4,5].map(load));await Promise.all(Array.from({length:15},(_,i)=>load(i+6)))})();
+}
+</script>
+</body>
+</html>
